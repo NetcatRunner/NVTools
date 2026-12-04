@@ -3,8 +3,9 @@
 #pragma once
 
 #include <NVTools/String/Join.hpp>
+#include <NVTools/String/Replace.hpp>
 #include <NVTools/String/Split.hpp>
 #include <NVTools/String/Trim.hpp>
 
 /// @namespace NVTools::String
-/// String helpers: joining, splitting and trimming.
+/// String helpers: joining, replacing, splitting and trimming.
