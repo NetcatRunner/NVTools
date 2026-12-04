@@ -46,7 +46,7 @@ Include `<NVTools/NVTools.hpp>` for everything, or only the header of a module, 
 
 | Module | Namespace | Highlights |
 |---|---|---|
-| 🔤 String | `NVTools::String` | ASCII character checks, case-insensitive search and comparison, join strings and numbers, split on delimiters (views, strings or quote-aware), trim whitespace or any characters, replace substrings |
+| 🔤 String | `NVTools::String` | ASCII character checks, case-insensitive search and comparison, parse numbers and booleans, join strings and numbers, split on delimiters (views, strings or quote-aware), trim whitespace or any characters, replace substrings |
 | 🏷️ Version | `NVTools` | Version of the headers and of the binary, build description |
 | 🧩 More | | *Coming soon* |
 
