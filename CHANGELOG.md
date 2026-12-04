@@ -9,6 +9,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `NVTools::String::hash()`: the 64-bit FNV-1a hash of a string, `constexpr` and the same on every platform; and the `"..."_hash` literal of `NVTools::String::Literals`, to `switch` on strings.
 - `NVTools::String::toLower()` and `toUpper()` for a `std::string`, in place, and `toLowerCopy()` and `toUpperCopy()`: convert the case of the ASCII letters, keeping every other byte.
 - `NVTools::String::parseNumber<T>()` and `parseBool()`: parse a number (any base for integers, `constexpr`) or a boolean (`true`/`yes`/`on`/`1`…) into a `std::optional`, without exceptions and without the locale.
 - `NVTools::String::contains()`, `equalsIgnoreCase()`, `startsWithIgnoreCase()`, `endsWithIgnoreCase()`, `findIgnoreCase()`, `containsIgnoreCase()` and `compareIgnoreCase()`: search and compare, ignoring the case of ASCII letters; `constexpr`, and `compareIgnoreCase()` returns a `std::weak_ordering`.
