@@ -2,10 +2,11 @@
 /// @brief Every string helper of NVTools.
 #pragma once
 
+#include <NVTools/String/Char.hpp>
 #include <NVTools/String/Join.hpp>
 #include <NVTools/String/Replace.hpp>
 #include <NVTools/String/Split.hpp>
 #include <NVTools/String/Trim.hpp>
 
 /// @namespace NVTools::String
-/// String helpers: joining, replacing, splitting and trimming.
+/// String helpers: characters, joining, replacing, splitting and trimming.
