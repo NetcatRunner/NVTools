@@ -9,6 +9,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `NVTools::String::parseNumber<T>()` and `parseBool()`: parse a number (any base for integers, `constexpr`) or a boolean (`true`/`yes`/`on`/`1`…) into a `std::optional`, without exceptions and without the locale.
 - `NVTools::String::contains()`, `equalsIgnoreCase()`, `startsWithIgnoreCase()`, `endsWithIgnoreCase()`, `findIgnoreCase()`, `containsIgnoreCase()` and `compareIgnoreCase()`: search and compare, ignoring the case of ASCII letters; `constexpr`, and `compareIgnoreCase()` returns a `std::weak_ordering`.
 - `NVTools::String::isSpace()`, `isDigit()`, `isUpper()`, `isLower()`, `isAlpha()`, `isAlnum()`, `isHexDigit()`, `toLower()` and `toUpper()` for a `char`: ASCII only, locale-independent and `constexpr`, unlike `<cctype>`.
 - `NVTools::String::replaceAll()`, `replaceAllCopy()` and `replaceFirst()`: replace every occurrence, or the first one, of a substring, in place or into a copy.
