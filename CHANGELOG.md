@@ -7,6 +7,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
+The first release: the String module.
+
 ### Added
 
 - `NVTools::String::hash()`: the 64-bit FNV-1a hash of a string, `constexpr` and the same on every platform; and the `"..."_hash` literal of `NVTools::String::Literals`, to `switch` on strings.
@@ -24,3 +28,6 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - `NVTools::versionMajor()`, `versionMinor()`, `versionPatch()`, `versionString()` and `buildDescription()`.
 - Static or shared build (`BUILD_SHARED_LIBS`), install rules and the `find_package(NVTools)` CMake package.
 - CMake presets (`debug`, `release`, `shared`, `asan`, `tsan`), GoogleTest unit tests and the GitHub CI.
+
+[Unreleased]: https://github.com/NetcatRunner/NVTools/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/NetcatRunner/NVTools/releases/tag/v0.1.0
