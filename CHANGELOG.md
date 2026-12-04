@@ -9,6 +9,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `NVTools::String::contains()`, `equalsIgnoreCase()`, `startsWithIgnoreCase()`, `endsWithIgnoreCase()`, `findIgnoreCase()`, `containsIgnoreCase()` and `compareIgnoreCase()`: search and compare, ignoring the case of ASCII letters; `constexpr`, and `compareIgnoreCase()` returns a `std::weak_ordering`.
 - `NVTools::String::isSpace()`, `isDigit()`, `isUpper()`, `isLower()`, `isAlpha()`, `isAlnum()`, `isHexDigit()`, `toLower()` and `toUpper()` for a `char`: ASCII only, locale-independent and `constexpr`, unlike `<cctype>`.
 - `NVTools::String::replaceAll()`, `replaceAllCopy()` and `replaceFirst()`: replace every occurrence, or the first one, of a substring, in place or into a copy.
 - `NVTools::String::trim()`, `ltrim()` and `rtrim()`: remove whitespace, or other characters, from the ends of a string in place; with `...View()` variants that return a view without copying, and `...Copy()` variants that return a new string.
