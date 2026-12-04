@@ -9,6 +9,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `NVTools::String::split()`: splits a string on a set of delimiter characters into views, without copies; empty parts are skipped.
+- `NVTools::String::splitString()`: the same split, into strings.
+- `NVTools::String::splitQuoted()`: splits into strings, keeping the delimiters inside quotes and removing the quotes.
 - `NVTools::String::join()`: joins strings or numbers of any range with a separator.
 - `NVTools::String::joinString()`: joins a `std::vector<std::string>`, with or without a one-character delimiter.
 - `NVTools::versionMajor()`, `versionMinor()`, `versionPatch()`, `versionString()` and `buildDescription()`.

@@ -3,6 +3,7 @@
 #pragma once
 
 #include <NVTools/String/Join.hpp>
+#include <NVTools/String/Split.hpp>
 
 /// @namespace NVTools::String
-/// String helpers: joining.
+/// String helpers: joining and splitting.
