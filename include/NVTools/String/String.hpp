@@ -2,6 +2,7 @@
 /// @brief Every string helper of NVTools.
 #pragma once
 
+#include <NVTools/String/Case.hpp>
 #include <NVTools/String/Char.hpp>
 #include <NVTools/String/Compare.hpp>
 #include <NVTools/String/Join.hpp>
@@ -11,4 +12,4 @@
 #include <NVTools/String/Trim.hpp>
 
 /// @namespace NVTools::String
-/// String helpers: characters, comparing, joining, parsing, replacing, splitting and trimming.
+/// String helpers: case conversion, characters, comparing, joining, parsing, replacing, splitting and trimming.
