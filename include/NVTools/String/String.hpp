@@ -4,6 +4,7 @@
 
 #include <NVTools/String/Join.hpp>
 #include <NVTools/String/Split.hpp>
+#include <NVTools/String/Trim.hpp>
 
 /// @namespace NVTools::String
-/// String helpers: joining and splitting.
+/// String helpers: joining, splitting and trimming.
