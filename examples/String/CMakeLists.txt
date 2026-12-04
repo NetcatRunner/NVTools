@@ -1,2 +1,3 @@
 nvtools_add_example(NVToolsJoinExample JoinExample.cpp)
 nvtools_add_example(NVToolsSplitExample SplitExample.cpp)
+nvtools_add_example(NVToolsTrimExample TrimExample.cpp)
