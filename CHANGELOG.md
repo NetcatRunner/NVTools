@@ -17,6 +17,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - `NVTools::Maths::toRadians()`, `toDegrees()`, `wrapAngle()`, `wrapDegrees()` and `angleDifference()`: convert angles between degrees and radians, wrap them exactly into `[-π, π)` or `[-180, 180)`, and give the shortest signed turn from one angle to another, correct across the ±180° boundary.
 - `NVTools::Maths::checkedAdd()`, `checkedSub()`, `checkedMul()`, `checkedDiv()`, `saturatingAdd()`, `saturatingSub()`, `saturatingMul()` and `narrow()`: integer arithmetic that gives `std::nullopt` or clamps to the limits on overflow, and integer conversions that give `std::nullopt` instead of truncating; portable, `constexpr`, without undefined behaviour.
 - `NVTools::Maths::isPrime()`, `isqrt()`, `ipow()`, `factorial()` and `binomial()`: primality by trial division, the exact integer square root, and powers, factorials and binomial coefficients that give `std::nullopt` instead of overflowing; `constexpr`, never through `double`.
+- `NVTools::Maths::mean()`, `variance()`, `sampleVariance()`, `standardDeviation()`, `sampleStandardDeviation()`, `median()`, `quantile()` and `minMax()` with `NVTools::Maths::MinMax`, and the `ArithmeticRange` concept: statistics over any range of numbers, views included; `std::nullopt` for an empty range, Welford's stable one-pass variance, an O(n) median and quantile.
 
 ## [0.1.0] - 2026-12-04
 

@@ -6,4 +6,5 @@ target_sources(NVToolsTests PRIVATE
     ConstantsTests.cpp
     IntegerTests.cpp
     ScalarTests.cpp
+    StatisticsTests.cpp
 )
