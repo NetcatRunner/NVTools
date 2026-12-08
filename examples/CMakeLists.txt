@@ -4,4 +4,5 @@ function(nvtools_add_example name)
     target_link_libraries(${name} PRIVATE NVTools::NVTools NVTools::Flags)
 endfunction()
 
+add_subdirectory(Maths)
 add_subdirectory(String)
