@@ -46,7 +46,7 @@ Include `<NVTools/NVTools.hpp>` for everything, or only the header of a module, 
 
 | Module | Namespace | Highlights |
 |---|---|---|
-| 🧮 Maths | `NVTools::Maths` | Mathematical constants for every floating-point type, correctly rounded (π, τ, π/2, π/4, e, √2, φ, degree and radian factors…), the `Arithmetic` and `Integer` concepts |
+| 🧮 Maths | `NVTools::Maths` | Mathematical constants for every floating-point type, correctly rounded (π, τ, π/2, π/4, e, √2, φ, degree and radian factors…), approximate comparison of floating-point numbers, the `Arithmetic` and `Integer` concepts |
 | 🔤 String | `NVTools::String` | ASCII character checks and case conversion, case-insensitive search and comparison, parse numbers and booleans, join strings and numbers, split on delimiters (views, strings or quote-aware), trim whitespace or any characters, replace substrings, compile-time hashing |
 | 🏷️ Version | `NVTools` | Version of the headers and of the binary, build description |
 | 🧩 More | | *Coming soon* |
