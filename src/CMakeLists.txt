@@ -43,4 +43,5 @@ target_sources(NVTools PRIVATE
     Version.cpp
 )
 
+add_subdirectory(Maths)
 add_subdirectory(String)
