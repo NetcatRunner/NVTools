@@ -9,6 +9,7 @@
 #include <NVTools/Maths/Constants.hpp>
 #include <NVTools/Maths/Integer.hpp>
 #include <NVTools/Maths/Scalar.hpp>
+#include <NVTools/Maths/Statistics.hpp>
 
 /// @namespace NVTools::Maths
-/// Maths helpers: the concepts of numbers, the mathematical constants of every floating-point type, approximate comparison, scalar helpers, angles, checked integer arithmetic, and integer functions.
+/// Maths helpers: the concepts of numbers, the mathematical constants of every floating-point type, approximate comparison, scalar helpers, angles, checked integer arithmetic, integer functions, and statistics.
