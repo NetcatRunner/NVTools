@@ -14,6 +14,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - `NVTools::Maths::Integer` and `NVTools::Maths::Arithmetic`: the concepts of an integer type, and of an integer or floating-point type, without `bool`.
 - `NVTools::Maths::approxEqual()` and `isApproxZero()`: compare floating-point numbers within a tolerance, absolute near zero and relative beyond 1, with `kDefaultTolerance` (`1e-5` for `float`, `1e-9` otherwise); `constexpr`, NaN and infinities handled.
 - `NVTools::Maths::sign()`, `ceilDiv()`, `floorDiv()`, `wrap()`, `inverseLerp()`, `remap()` with `NVTools::Maths::Interval`, and `smoothStep()`: the sign of a number, integer division rounded up or down, the Euclidean modulo (integer and floating-point), mapping a value between ranges, and the smooth step; correct with negative numbers, `constexpr` except the floating-point `wrap()`.
+- `NVTools::Maths::toRadians()`, `toDegrees()`, `wrapAngle()`, `wrapDegrees()` and `angleDifference()`: convert angles between degrees and radians, wrap them exactly into `[-π, π)` or `[-180, 180)`, and give the shortest signed turn from one angle to another, correct across the ±180° boundary.
 
 ## [0.1.0] - 2026-12-04
 

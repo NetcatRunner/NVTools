@@ -1,3 +1,4 @@
+nvtools_add_example(NVToolsMathsAngleExample AngleExample.cpp)
 nvtools_add_example(NVToolsMathsCompareExample CompareExample.cpp)
 nvtools_add_example(NVToolsMathsConstantsExample ConstantsExample.cpp)
 nvtools_add_example(NVToolsMathsScalarExample ScalarExample.cpp)

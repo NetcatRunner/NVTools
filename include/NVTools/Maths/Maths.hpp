@@ -2,10 +2,11 @@
 /// @brief Every maths helper of NVTools.
 #pragma once
 
+#include <NVTools/Maths/Angle.hpp>
 #include <NVTools/Maths/Compare.hpp>
 #include <NVTools/Maths/Concepts.hpp>
 #include <NVTools/Maths/Constants.hpp>
 #include <NVTools/Maths/Scalar.hpp>
 
 /// @namespace NVTools::Maths
-/// Maths helpers: the concepts of numbers, the mathematical constants of every floating-point type, approximate comparison, and scalar helpers.
+/// Maths helpers: the concepts of numbers, the mathematical constants of every floating-point type, approximate comparison, scalar helpers and angles.
