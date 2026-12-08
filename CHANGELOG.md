@@ -13,6 +13,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - `NVTools::Maths::kPi`, `kTau`, `kHalfPi`, `kQuarterPi`, `kInvPi`, `kRadiansPerDegree`, `kDegreesPerRadian`, `kE`, `kSqrt2`, `kSqrt3`, `kLn2`, `kLn10` and `kGoldenRatio`: mathematical constants for `float`, `double` and `long double`, `constexpr` and correctly rounded, including the ones `std::numbers` lacks.
 - `NVTools::Maths::Integer` and `NVTools::Maths::Arithmetic`: the concepts of an integer type, and of an integer or floating-point type, without `bool`.
 - `NVTools::Maths::approxEqual()` and `isApproxZero()`: compare floating-point numbers within a tolerance, absolute near zero and relative beyond 1, with `kDefaultTolerance` (`1e-5` for `float`, `1e-9` otherwise); `constexpr`, NaN and infinities handled.
+- `NVTools::Maths::sign()`, `ceilDiv()`, `floorDiv()`, `wrap()`, `inverseLerp()`, `remap()` with `NVTools::Maths::Interval`, and `smoothStep()`: the sign of a number, integer division rounded up or down, the Euclidean modulo (integer and floating-point), mapping a value between ranges, and the smooth step; correct with negative numbers, `constexpr` except the floating-point `wrap()`.
 
 ## [0.1.0] - 2026-12-04
 
