@@ -13,7 +13,7 @@ int main()
 {
     namespace Str = NVTools::String;
 
-    std::println("{}", NVTools::buildDescription());   // NVTools 0.1.0 (GCC, Debug)
+    std::println("{}", NVTools::buildDescription());   // NVTools 0.2.0 (GCC, Debug)
 
     const std::vector<std::string> words = {"alpha", "beta", "gamma"};
     std::println("{}", Str::join(words, ", "));        // alpha, beta, gamma

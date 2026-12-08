@@ -7,6 +7,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
+The Maths module: constants, comparison, scalar and integer helpers, angles, checked arithmetic, statistics, vectors, matrices and a reproducible random number generator.
+
 ### Added
 
 - The `Maths` module: `<NVTools/Maths/Maths.hpp>`, also included by `<NVTools/NVTools.hpp>`.
@@ -45,5 +49,6 @@ The first release: the String module.
 - Static or shared build (`BUILD_SHARED_LIBS`), install rules and the `find_package(NVTools)` CMake package.
 - CMake presets (`debug`, `release`, `shared`, `asan`, `tsan`), GoogleTest unit tests and the GitHub CI.
 
-[Unreleased]: https://github.com/NetcatRunner/NVTools/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/NetcatRunner/NVTools/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/NetcatRunner/NVTools/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/NetcatRunner/NVTools/releases/tag/v0.1.0

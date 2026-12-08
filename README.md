@@ -61,7 +61,7 @@ Add NVTools to your `CMakeLists.txt` with FetchContent:
 include(FetchContent)
 FetchContent_Declare(NVTools
     GIT_REPOSITORY https://github.com/NetcatRunner/NVTools.git
-    GIT_TAG v0.1.0
+    GIT_TAG v0.2.0
 )
 FetchContent_MakeAvailable(NVTools)
 
@@ -100,7 +100,7 @@ Here is a quick glimpse of how easy it is to use NVTools in your main applicatio
 #include <vector>
 
 int main() {
-    std::println("{}", NVTools::buildDescription());   // NVTools 0.1.0 (GCC, Release)
+    std::println("{}", NVTools::buildDescription());   // NVTools 0.2.0 (GCC, Release)
 
     const std::vector<std::string> words = {"alpha", "beta", "gamma"};
     std::println("{}", NVTools::String::join(words, ", "));        // alpha, beta, gamma
