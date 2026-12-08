@@ -5,6 +5,7 @@ target_sources(NVToolsTests PRIVATE
     ConceptsTests.cpp
     ConstantsTests.cpp
     IntegerTests.cpp
+    MatrixTests.cpp
     ScalarTests.cpp
     StatisticsTests.cpp
     VectorTests.cpp
