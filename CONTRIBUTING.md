@@ -62,7 +62,7 @@ A new module `Foo` gets the same folder `Foo/` in `include/NVTools/`, `src/`, `t
 
 ## Pull requests
 
-1. Open or pick an issue, then create a branch from `main`: `git switch -c feat/string-split`.
+1. Open or pick an issue, then create a branch from `main`: `git switch -c feat/string/split` (`<type>/<module>/<subject>`, see [docs/WORKFLOW.md](docs/WORKFLOW.md)).
 2. Write focused commits that follow [Conventional Commits](https://www.conventionalcommits.org): `feat(string): add split()`, `fix(string): ...`, `build: ...`, `ci: ...`, `docs: ...`, `test: ...`, `refactor: ...`.
 3. Check that the build and the tests pass, and note your change at the top of [CHANGELOG.md](CHANGELOG.md), under the `Unreleased` heading.
 4. Open a pull request that explains what changes and why, and links its issue (`Closes #12`). Pull requests are squash-merged: their title becomes the commit on `main`.

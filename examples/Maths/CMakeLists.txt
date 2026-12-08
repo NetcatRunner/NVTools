@@ -1,1 +1,2 @@
+nvtools_add_example(NVToolsMathsCompareExample CompareExample.cpp)
 nvtools_add_example(NVToolsMathsConstantsExample ConstantsExample.cpp)
