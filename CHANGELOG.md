@@ -7,6 +7,12 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The `Maths` module: `<NVTools/Maths/Maths.hpp>`, also included by `<NVTools/NVTools.hpp>`.
+- `NVTools::Maths::kPi`, `kTau`, `kHalfPi`, `kQuarterPi`, `kInvPi`, `kRadiansPerDegree`, `kDegreesPerRadian`, `kE`, `kSqrt2`, `kSqrt3`, `kLn2`, `kLn10` and `kGoldenRatio`: mathematical constants for `float`, `double` and `long double`, `constexpr` and correctly rounded, including the ones `std::numbers` lacks.
+- `NVTools::Maths::Integer` and `NVTools::Maths::Arithmetic`: the concepts of an integer type, and of an integer or floating-point type, without `bool`.
+
 ## [0.1.0] - 2026-12-04
 
 The first release: the String module.

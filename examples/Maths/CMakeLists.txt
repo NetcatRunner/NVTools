@@ -1,0 +1,1 @@
+nvtools_add_example(NVToolsMathsConstantsExample ConstantsExample.cpp)

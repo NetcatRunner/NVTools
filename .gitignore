@@ -75,3 +75,6 @@ install/
 .vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
+
+# Claude Code: personal settings (the shared ones in .claude/ are kept)
+.claude/settings.local.json

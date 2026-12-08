@@ -7,6 +7,7 @@ target_sources(NVToolsTests PRIVATE
     VersionTests.cpp
 )
 
+add_subdirectory(Maths)
 add_subdirectory(String)
 
 target_link_libraries(NVToolsTests PRIVATE NVTools::NVTools NVTools::Flags GTest::gtest_main)
