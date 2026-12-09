@@ -7,6 +7,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `NVTools::Maths::Box`, an axis-aligned box of `min` and `max` corners (a rectangle in 2D), with `Box2f` … `Box3i` and `Box::empty()`, and `isEmpty()`, `size()`, `center()`, `contains()` (a point or a box), `intersects()`, `intersection()`, `merged()`, `expanded()` and `boundingBox()` of any range of points; closed bounds, so touching boxes intersect; `constexpr`, an empty box contains and intersects nothing.
+
 ## [0.2.0] - 2026-12-08
 
 The Maths module: constants, comparison, scalar and integer helpers, angles, checked arithmetic, statistics, vectors, matrices and a reproducible random number generator.

@@ -3,6 +3,7 @@
 #pragma once
 
 #include <NVTools/Maths/Angle.hpp>
+#include <NVTools/Maths/Box.hpp>
 #include <NVTools/Maths/Checked.hpp>
 #include <NVTools/Maths/Compare.hpp>
 #include <NVTools/Maths/Concepts.hpp>
@@ -15,4 +16,4 @@
 #include <NVTools/Maths/Vector.hpp>
 
 /// @namespace NVTools::Maths
-/// Maths helpers: the concepts of numbers, the mathematical constants of every floating-point type, approximate comparison, scalar helpers, angles, checked integer arithmetic, integer functions, statistics, fixed-size vectors and matrices, and a reproducible random number generator.
+/// Maths helpers: the concepts of numbers, the mathematical constants of every floating-point type, approximate comparison, scalar helpers, angles, checked integer arithmetic, integer functions, statistics, fixed-size vectors and matrices, axis-aligned boxes, and a reproducible random number generator.
