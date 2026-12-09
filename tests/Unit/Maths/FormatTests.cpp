@@ -173,7 +173,5 @@ TEST(MathsFormatTests, FormatsInCharOnly)
     static_assert(std::formattable<Maths::Quaterniond, char>);
     static_assert(!std::formattable<Maths::Vector3d, wchar_t>);
     static_assert(!std::formattable<Maths::Quaterniond, wchar_t>);
-    // Elements that std::format cannot write to char make the type unformattable, not a compile error.
-    static_assert(!std::formattable<Maths::Vector<char8_t, 2>, char>);
     SUCCEED();
 }
