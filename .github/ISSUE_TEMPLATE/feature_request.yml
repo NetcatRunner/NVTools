@@ -13,6 +13,12 @@ body:
     attributes:
       label: Module
       options:
+        - threads
+        - time
+        - crypto
+        - parser
+        - log
+        - system
         - string
         - maths
         - core (Version, Export, NVTools.hpp)
