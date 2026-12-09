@@ -1,5 +1,11 @@
 #include <NVTools/Maths/Random.hpp>
 
+#include <NVTools/Maths/Concepts.hpp>
+#include <NVTools/Maths/Format.hpp>
+#include <NVTools/Maths/Quaternion.hpp>
+#include <NVTools/Maths/Statistics.hpp>
+#include <NVTools/Maths/Vector.hpp>
+
 #include <gtest/gtest.h>
 
 #include <algorithm>
@@ -8,11 +14,14 @@
 #include <concepts>
 #include <cstddef>
 #include <cstdint>
+#include <format>
 #include <limits>
 #include <list>
 #include <map>
 #include <memory>
 #include <numeric>
+#include <optional>
+#include <ostream>
 #include <ranges>
 #include <set>
 #include <span>
@@ -21,6 +30,26 @@
 #include <vector>
 
 namespace Maths = NVTools::Maths;
+
+namespace NVTools::Maths {
+
+    /// Prints a vector in a failed expectation, `(x, y, z)`, instead of its bytes; found by GoogleTest through ADL.
+    template <Arithmetic T, std::size_t N>
+    void PrintTo(   // NOLINT(readability-identifier-naming,misc-use-internal-linkage): GoogleTest's customization point, found by ADL
+        const Vector<T, N>& vector, std::ostream* out)
+    {
+        *out << std::format("{}", vector);
+    }
+
+    /// Prints a quaternion in a failed expectation, `(w, x, y, z)`.
+    template <std::floating_point T>
+    void PrintTo(   // NOLINT(readability-identifier-naming,misc-use-internal-linkage): GoogleTest's customization point, found by ADL
+        const Quaternion<T>& quaternion, std::ostream* out)
+    {
+        *out << std::format("{}", quaternion);
+    }
+
+}
 
 namespace {
 
@@ -53,6 +82,39 @@ namespace {
     constexpr std::int64_t kTrillion = 1000000000000;
     constexpr std::array<std::int64_t, 5> kGoldenWide{-147748844674, -422502399200, -975539195865, 319203898769, 453420108196};
 
+    constexpr double kNaN = std::numeric_limits<double>::quiet_NaN();
+    constexpr double kInfinity = std::numeric_limits<double>::infinity();
+    constexpr double kLengthTolerance = 2 * std::numeric_limits<double>::epsilon();
+    constexpr float kLengthToleranceFloat = 2 * std::numeric_limits<float>::epsilon();
+    constexpr double kHalf = 0.5;
+    constexpr double kEighth = 0.125;
+    constexpr double kWithinOneDeviation = 0.6827;   // of a normal distribution
+    constexpr double kWithinTwoDeviations = 0.9545;
+    constexpr double kHeightMean = 175;
+    constexpr double kHeightDeviation = 7;
+    constexpr double kHeightTolerance = 0.1;
+    constexpr double kWeightRatioTolerance = 0.1;
+    constexpr int kGeometryDraws = 10000;
+
+    // The golden draws of Random{kSeed}. normal() goes through std::log, which may differ in its last bit between standard
+    // libraries; the others use only exact operations and std::sqrt, which IEEE 754 rounds the same everywhere.
+    constexpr std::array<double, 5> kGoldenNormal{1.2938204232729367, 0.3979773961837887, 1.118555052457478, -1.4922470037224238,
+                                                  -0.3088086717637425};
+    constexpr std::array<std::size_t, 10> kGoldenWeighted{2, 2, 2, 0, 2, 0, 2, 2, 2, 2};
+    constexpr std::array<double, 3> kGoldenWeights{1, 0, 3};
+    constexpr std::array kGoldenOnCircle{Maths::Vector2d{0.878104325918641, 0.4784692182397623},
+                                         Maths::Vector2d{0.5697199984377871, -0.8218388670414949}};
+    constexpr std::array kGoldenOnCircleFloat{Maths::Vector2f{0.8781043F, 0.47846913F}, Maths::Vector2f{0.5697199F, -0.82183886F}};
+    constexpr std::array kGoldenInsideCircle{Maths::Vector2d{0.5103110659090779, 0.27806278770939485},
+                                             Maths::Vector2d{0.5042904014960532, -0.7274546327351259}};
+    constexpr std::array kGoldenOnSphere{Maths::Vector3d{0.6632199596639413, 0.3613811323494315, 0.6553952717903928},
+                                         Maths::Vector3d{0.2762788196351508, -0.4709439873594661, -0.837783847177167}};
+    constexpr std::array kGoldenInsideSphere{Maths::Vector3d{0.5103110659090779, 0.27806278770939485, 0.5042904014960532},
+                                             Maths::Vector3d{0.14914060821652786, -0.25422460108763034, -0.4522517965256585}};
+    constexpr std::array kGoldenRotation{
+        Maths::Quaterniond{.w = 0.5103110659090779, .x = 0.27806278770939485, .y = 0.4636357762099995, .z = -0.6688090677616236},
+        Maths::Quaterniond{.w = 0.14914060821652786, .x = -0.25422460108763034, .y = -0.8597036106455243, .z = -0.4171769804599578}};
+
     // ── Compile time ────────────────────────────────────────────────────────────────────────────────────────────────
 
     static_assert(!std::is_default_constructible_v<Maths::Random>);
@@ -78,6 +140,16 @@ namespace {
     static_assert(std::same_as<decltype(std::declval<Maths::Random&>().pick(std::declval<std::vector<int>&>())), std::vector<int>::iterator>);
     static_assert(std::same_as<decltype(std::declval<Maths::Random&>().pick(std::declval<const std::vector<int>&>())),
                                std::vector<int>::const_iterator>);
+
+    /// The fraction of `count` draws of `draw` for which `test` is true.
+    template <typename Draw, typename Test>
+    double fraction(int count, Draw draw, Test test)
+    {
+        int hits = 0;
+        for (int i = 0; i < count; ++i)
+            hits += test(draw()) ? 1 : 0;
+        return static_cast<double>(hits) / count;
+    }
 
     /// How many times each value of `uniform(min, max)` comes in kDraws draws.
     template <typename T>
@@ -397,4 +469,228 @@ TEST(MathsRandomTests, PickGivesAWritableIterator)
     std::vector<int> values{0, 0, 0};
     *random.pick(values) = 1;
     EXPECT_EQ(std::ranges::count(values, 1), 1);
+}
+
+// ── normal() ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+TEST(MathsRandomTests, GoldenValuesOfNormal)
+{
+    Maths::Random random{kSeed};
+    for (std::size_t i = 0; i < kGoldenNormal.size(); ++i)
+        EXPECT_DOUBLE_EQ(random.normal(0.0, 1.0), kGoldenNormal.at(i)) << i;   // within 4 ulps: std::log may differ in its last bit
+}
+
+TEST(MathsRandomTests, NormalHasItsMeanAndStandardDeviation)
+{
+    Maths::Random random{kSeed};
+    std::vector<double> draws(kManyDraws);
+    std::ranges::generate(draws, [&random] { return random.normal(0.0, 1.0); });
+    EXPECT_NEAR(Maths::mean(draws).value_or(kNaN), 0.0, kStatisticalTolerance);
+    EXPECT_NEAR(Maths::standardDeviation(draws).value_or(kNaN), 1.0, kStatisticalTolerance);
+}
+
+TEST(MathsRandomTests, NormalHasTheShapeOfABell)
+{
+    Maths::Random random{kSeed};
+    const auto draw = [&random] { return random.normal(0.0, 1.0); };
+    EXPECT_NEAR(fraction(kManyDraws, draw, [](double value) { return std::abs(value) < 1; }), kWithinOneDeviation, kStatisticalTolerance);
+    EXPECT_NEAR(fraction(kManyDraws, draw, [](double value) { return std::abs(value) < 2; }), kWithinTwoDeviations, kStatisticalTolerance);
+}
+
+TEST(MathsRandomTests, NormalScalesAndShifts)
+{
+    Maths::Random random{kSeed};
+    std::vector<double> heights(kManyDraws);
+    std::ranges::generate(heights, [&random] { return random.normal(kHeightMean, kHeightDeviation); });
+    EXPECT_NEAR(Maths::mean(heights).value_or(kNaN), kHeightMean, kHeightTolerance);
+    EXPECT_NEAR(Maths::standardDeviation(heights).value_or(kNaN), kHeightDeviation, kHeightTolerance);
+
+    std::vector<float> floats(kManyDraws);
+    std::ranges::generate(floats, [&random] { return random.normal(0.0F, 1.0F); });
+    EXPECT_NEAR(Maths::mean(floats).value_or(kNaN), 0.0, kStatisticalTolerance);
+    EXPECT_NEAR(Maths::standardDeviation(floats).value_or(kNaN), 1.0, kStatisticalTolerance);
+}
+
+TEST(MathsRandomTests, NormalWithoutDeviationIsTheMeanAndDoesNotDraw)
+{
+    Maths::Random random{kSeed};
+    Maths::Random reference{kSeed};
+    EXPECT_EQ(random.normal(kHeightMean, 0.0), kHeightMean);
+    EXPECT_EQ(random.normal(-1.5F, 0.0F), -1.5F);
+    EXPECT_EQ(random.next(), reference.next());
+}
+
+TEST(MathsRandomTests, NormalWithBadArgumentsIsAnAssert)
+{
+    Maths::Random random{kSeed};
+    EXPECT_DEBUG_DEATH(static_cast<void>(random.normal(0.0, -1.0)), "non-negative deviation");
+    EXPECT_DEBUG_DEATH(static_cast<void>(random.normal(0.0, kNaN)), "non-negative deviation");
+    EXPECT_DEBUG_DEATH(static_cast<void>(random.normal(0.0, kInfinity)), "finite");
+    EXPECT_DEBUG_DEATH(static_cast<void>(random.normal(kNaN, 1.0)), "finite mean");
+}
+
+// ── weightedIndex() ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+TEST(MathsRandomTests, GoldenValuesOfWeightedIndex)
+{
+    Maths::Random random{kSeed};
+    for (std::size_t i = 0; i < kGoldenWeighted.size(); ++i)
+        EXPECT_EQ(random.weightedIndex(kGoldenWeights), kGoldenWeighted.at(i)) << i;
+}
+
+TEST(MathsRandomTests, WeightedIndexFollowsTheWeights)
+{
+    Maths::Random random{kSeed};
+    std::array<int, 3> counts{};
+    for (int i = 0; i < kManyDraws; ++i) {
+        const std::optional<std::size_t> index = random.weightedIndex(kGoldenWeights);
+        ASSERT_TRUE(index.has_value());
+        ++counts.at(index.value_or(0));
+    }
+    EXPECT_EQ(counts[1], 0);
+    EXPECT_NEAR(static_cast<double>(counts[2]) / counts[0], 3.0, kWeightRatioTolerance);
+}
+
+TEST(MathsRandomTests, WeightedIndexNeverChoosesAZeroWeight)
+{
+    Maths::Random random{kSeed};
+    const std::array<double, 4> middle{0, 0, 5, 0};
+    const std::array<double, 2> last{0, 1};
+    const std::array<double, 3> first{1, 0, -0.0};
+    for (int i = 0; i < kDraws; ++i) {
+        ASSERT_EQ(random.weightedIndex(middle), 2U);
+        ASSERT_EQ(random.weightedIndex(last), 1U);
+        ASSERT_EQ(random.weightedIndex(first), 0U);
+    }
+}
+
+TEST(MathsRandomTests, WeightedIndexOfEqualWeightsIsUniform)
+{
+    Maths::Random random{kSeed};
+    const std::array<double, kDieFaces> faces{1, 1, 1, 1, 1, 1};
+    std::map<std::size_t, int> counts;
+    for (int i = 0; i < kDraws; ++i)
+        ++counts[random.weightedIndex(faces).value_or(kDieFaces)];
+    ASSERT_EQ(counts.size(), static_cast<std::size_t>(kDieFaces));
+    for (const auto& [face, count] : counts) {
+        EXPECT_GE(count, kExpectedLow) << face;
+        EXPECT_LE(count, kExpectedHigh) << face;
+    }
+}
+
+TEST(MathsRandomTests, WeightedIndexHandlesHugeAndTinyWeights)
+{
+    Maths::Random random{kSeed};
+    constexpr double kHuge = std::numeric_limits<double>::max() / 4;
+    constexpr double kTiny = std::numeric_limits<double>::min();   // the smallest normal double
+    const std::array<double, 2> huge{kHuge, kHuge};
+    const std::array<double, 2> tiny{kTiny, kTiny};
+    EXPECT_NEAR(fraction(kDraws, [&] { return random.weightedIndex(huge); }, [](std::optional<std::size_t> index) { return index == 0U; }), kHalf,
+                kStatisticalTolerance);
+    EXPECT_NEAR(fraction(kDraws, [&] { return random.weightedIndex(tiny); }, [](std::optional<std::size_t> index) { return index == 0U; }), kHalf,
+                kStatisticalTolerance);
+    const std::array<double, 1> one{kTiny};
+    EXPECT_EQ(random.weightedIndex(one), 0U);
+}
+
+TEST(MathsRandomTests, WeightedIndexRejectsBadWeightsWithoutDrawing)
+{
+    Maths::Random random{kSeed};
+    Maths::Random reference{kSeed};
+    EXPECT_EQ(random.weightedIndex({}), std::nullopt);
+    EXPECT_EQ(random.weightedIndex(std::array{1.0, -1.0}), std::nullopt);
+    EXPECT_EQ(random.weightedIndex(std::array{1.0, kNaN}), std::nullopt);
+    EXPECT_EQ(random.weightedIndex(std::array{1.0, kInfinity}), std::nullopt);
+    EXPECT_EQ(random.weightedIndex(std::array{0.0, 0.0}), std::nullopt);
+    EXPECT_EQ(random.weightedIndex(std::array{std::numeric_limits<double>::max(), std::numeric_limits<double>::max()}), std::nullopt);
+    EXPECT_EQ(random.next(), reference.next());
+}
+
+// ── Directions and rotations ────────────────────────────────────────────────────────────────────────────────────────
+
+TEST(MathsRandomTests, GoldenValuesOfTheDirectionsAndRotations)
+{
+    // Exact: only std::sqrt and exact operations, so the same on every platform.
+    Maths::Random onCircle{kSeed};
+    Maths::Random onCircleFloat{kSeed};
+    Maths::Random insideCircle{kSeed};
+    Maths::Random onSphere{kSeed};
+    Maths::Random insideSphere{kSeed};
+    Maths::Random rotation{kSeed};
+    for (std::size_t i = 0; i < 2; ++i) {
+        EXPECT_EQ(onCircle.onUnitCircle<double>(), kGoldenOnCircle.at(i)) << i;
+        EXPECT_EQ(onCircleFloat.onUnitCircle<float>(), kGoldenOnCircleFloat.at(i)) << i;
+        EXPECT_EQ(insideCircle.insideUnitCircle<double>(), kGoldenInsideCircle.at(i)) << i;
+        EXPECT_EQ(onSphere.onUnitSphere<double>(), kGoldenOnSphere.at(i)) << i;
+        EXPECT_EQ(insideSphere.insideUnitSphere<double>(), kGoldenInsideSphere.at(i)) << i;
+        EXPECT_EQ(rotation.rotation<double>(), kGoldenRotation.at(i)) << i;
+    }
+}
+
+TEST(MathsRandomTests, DirectionsAndRotationsHaveALengthOfOne)
+{
+    Maths::Random random{kSeed};
+    for (int i = 0; i < kGeometryDraws; ++i) {
+        ASSERT_NEAR(Maths::length(random.onUnitCircle<double>()), 1.0, kLengthTolerance);
+        ASSERT_NEAR(Maths::length(random.onUnitSphere<double>()), 1.0, kLengthTolerance);
+        ASSERT_NEAR(Maths::length(random.rotation<double>()), 1.0, kLengthTolerance);
+        ASSERT_NEAR(Maths::length(random.onUnitCircle<float>()), 1.0F, kLengthToleranceFloat);
+        ASSERT_NEAR(Maths::length(random.onUnitSphere<float>()), 1.0F, kLengthToleranceFloat);
+        ASSERT_NEAR(Maths::length(random.rotation<float>()), 1.0F, kLengthToleranceFloat);
+    }
+}
+
+TEST(MathsRandomTests, PointsInsideHaveALengthBelowOne)
+{
+    Maths::Random random{kSeed};
+    for (int i = 0; i < kGeometryDraws; ++i) {
+        const double circle = Maths::lengthSquared(random.insideUnitCircle<double>());
+        const double sphere = Maths::lengthSquared(random.insideUnitSphere<double>());
+        const float circleFloat = Maths::lengthSquared(random.insideUnitCircle<float>());
+        ASSERT_GT(circle, 0.0);
+        ASSERT_LT(circle, 1.0);
+        ASSERT_GT(sphere, 0.0);
+        ASSERT_LT(sphere, 1.0);
+        ASSERT_GT(circleFloat, 0.0F);
+        ASSERT_LT(circleFloat, 1.0F);
+    }
+}
+
+TEST(MathsRandomTests, PointsInsideAreUniformNotCrowdedAtTheCentre)
+{
+    // A quarter of the disc and an eighth of the ball lie within half the radius; a random radius would give half of both.
+    Maths::Random random{kSeed};
+    const auto inner = [](const auto& point) { return Maths::length(point) < kHalf; };
+    EXPECT_NEAR(fraction(kManyDraws, [&random] { return random.insideUnitCircle<double>(); }, inner), kQuarter, kStatisticalTolerance);
+    EXPECT_NEAR(fraction(kManyDraws, [&random] { return random.insideUnitSphere<double>(); }, inner), kEighth, kStatisticalTolerance);
+}
+
+TEST(MathsRandomTests, DirectionsAreUniform)
+{
+    Maths::Random random{kSeed};
+    // A quarter of the circle lies within 45° of +x; a quarter of the sphere lies above z = 0.5 (Archimedes).
+    EXPECT_NEAR(fraction(kManyDraws, [&random] { return random.onUnitCircle<double>(); },
+                         [](const Maths::Vector2d& direction) { return std::abs(direction.y()) < direction.x(); }),
+                kQuarter, kStatisticalTolerance);
+    EXPECT_NEAR(fraction(kManyDraws, [&random] { return random.onUnitSphere<double>(); },
+                         [](const Maths::Vector3d& direction) { return direction.z() > kHalf; }),
+                kQuarter, kStatisticalTolerance);
+    EXPECT_NEAR(fraction(kManyDraws, [&random] { return random.onUnitSphere<double>(); },
+                         [](const Maths::Vector3d& direction) { return direction.x() < -kHalf; }),
+                kQuarter, kStatisticalTolerance);
+}
+
+TEST(MathsRandomTests, RotationsAreUniform)
+{
+    Maths::Random random{kSeed};
+    // A uniform rotation sends the z axis to a uniform direction, and its four parts have a mean square of 1/4.
+    EXPECT_NEAR(fraction(kManyDraws, [&random] { return Maths::rotate(random.rotation<double>(), Maths::Vector3d{0, 0, 1}); },
+                         [](const Maths::Vector3d& direction) { return direction.z() > kHalf; }),
+                kQuarter, kStatisticalTolerance);
+    std::vector<double> squares(kManyDraws);
+    std::ranges::generate(squares, [&random] {
+        const Maths::Quaterniond rotation = random.rotation<double>();
+        return rotation.w * rotation.w;
+    });
+    EXPECT_NEAR(Maths::mean(squares).value_or(kNaN), kQuarter, kStatisticalTolerance);
 }
