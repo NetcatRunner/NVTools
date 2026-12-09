@@ -46,7 +46,7 @@ Include `<NVTools/NVTools.hpp>` for everything, or only the header of a module, 
 
 | Module | Namespace | Highlights |
 |---|---|---|
-| 🧮 Maths | `NVTools::Maths` | Mathematical constants, approximate comparison, scalar helpers (sign, rounded division, wrapping, range mapping), angles, checked and saturating integer arithmetic, integer functions (primality, square root, power, binomial), statistics, fixed-size vectors and matrices (inverse, linear systems), 2D and 3D transforms and projections, quaternions, axis-aligned boxes, easing curves, a reproducible random number generator |
+| 🧮 Maths | `NVTools::Maths` | Mathematical constants, approximate comparison, scalar helpers (sign, rounded division, wrapping, range mapping), angles, checked and saturating integer arithmetic, integer functions (primality, square root, power, binomial), statistics, fixed-size vectors and matrices (inverse, linear systems), 2D and 3D transforms and projections, quaternions, axis-aligned boxes, easing curves, a reproducible random number generator, `std::format` support |
 | 🔤 String | `NVTools::String` | ASCII character checks and case conversion, case-insensitive search and comparison, parse numbers and booleans, join strings and numbers, split on delimiters (views, strings or quote-aware), trim whitespace or any characters, replace substrings, compile-time hashing |
 | 🏷️ Version | `NVTools` | Version of the headers and of the binary, build description |
 | 🧩 More | | *Coming soon* |

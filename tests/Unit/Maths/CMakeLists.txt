@@ -6,6 +6,7 @@ target_sources(NVToolsTests PRIVATE
     ConceptsTests.cpp
     ConstantsTests.cpp
     EasingTests.cpp
+    FormatTests.cpp
     IntegerTests.cpp
     MatrixTests.cpp
     QuaternionTests.cpp
