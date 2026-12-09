@@ -7,6 +7,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+Advanced 3D maths: axis-aligned boxes, 2D and 3D transforms and projections, quaternions, easing curves, `std::format` support for the Maths types and random distributions.
+
 ### Added
 
 - `NVTools::Maths::Box`, an axis-aligned box of `min` and `max` corners (a rectangle in 2D), with `Box2f` … `Box3i` and `Box::empty()`, and `isEmpty()`, `size()`, `center()`, `contains()` (a point or a box), `intersects()`, `intersection()`, `merged()`, `expanded()` and `boundingBox()` of any range of points; closed bounds, so touching boxes intersect; `constexpr`, an empty box contains and intersects nothing.
@@ -58,6 +62,7 @@ The first release: the String module.
 - Static or shared build (`BUILD_SHARED_LIBS`), install rules and the `find_package(NVTools)` CMake package.
 - CMake presets (`debug`, `release`, `shared`, `asan`, `tsan`), GoogleTest unit tests and the GitHub CI.
 
-[Unreleased]: https://github.com/NetcatRunner/NVTools/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/NetcatRunner/NVTools/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/NetcatRunner/NVTools/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/NetcatRunner/NVTools/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/NetcatRunner/NVTools/releases/tag/v0.1.0

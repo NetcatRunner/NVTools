@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 project(NVTools
-    VERSION 0.2.0
+    VERSION 0.3.0
     DESCRIPTION "Versatile C++23 utility library"
     HOMEPAGE_URL "https://github.com/NetcatRunner/NVTools"
     LANGUAGES CXX
