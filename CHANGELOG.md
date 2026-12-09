@@ -10,6 +10,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 ### Added
 
 - `NVTools::Maths::Box`, an axis-aligned box of `min` and `max` corners (a rectangle in 2D), with `Box2f` … `Box3i` and `Box::empty()`, and `isEmpty()`, `size()`, `center()`, `contains()` (a point or a box), `intersects()`, `intersection()`, `merged()`, `expanded()` and `boundingBox()` of any range of points; closed bounds, so touching boxes intersect; `constexpr`, an empty box contains and intersects nothing.
+- `NVTools::Maths::translation()`, `scaling()`, `shearing()` with `NVTools::Maths::Shear`, `rotation()` (2D, and 3D around any axis), `rotationX()`, `rotationY()`, `rotationZ()`, `lookAt()`, `perspective()` and `orthographic()` with `NVTools::Maths::Perspective`, `Orthographic` and `ClipDepth`, `transformPoint()` and `transformDirection()`: the homogeneous transform matrices of 2D and 3D graphics, with written conventions (right-handed, column vectors, radians) and both clip depth ranges (OpenGL, and Vulkan/Direct3D/Metal); invalid parameters give `std::nullopt`.
 
 ## [0.2.0] - 2026-12-08
 
