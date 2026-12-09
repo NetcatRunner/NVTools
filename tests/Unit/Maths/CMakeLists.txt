@@ -1,5 +1,6 @@
 target_sources(NVToolsTests PRIVATE
     AngleTests.cpp
+    BoxTests.cpp
     CheckedTests.cpp
     CompareTests.cpp
     ConceptsTests.cpp
