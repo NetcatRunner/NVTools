@@ -10,5 +10,6 @@ target_sources(NVToolsTests PRIVATE
     RandomTests.cpp
     ScalarTests.cpp
     StatisticsTests.cpp
+    TransformTests.cpp
     VectorTests.cpp
 )
